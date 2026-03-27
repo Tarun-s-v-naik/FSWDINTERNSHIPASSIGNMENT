@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dynamic List App</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:70%;
+margin-right:5px;
+}
+
+button{
+padding:10px;
+margin:5px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.add-btn{
+background:#28a745;
+color:white;
+}
+
+.delete-btn{
+background:#dc3545;
+color:white;
+}
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+display:flex;
+justify-content:space-between;
+padding:8px;
+border-bottom:1px solid #ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function DynamicListApp(){
+
+const [tasks,setTasks] = React.useState([]);
+const [input,setInput] = React.useState("");
+
+function addTask(){
+
+if(input.trim()==="") return;
+
+setTasks([...tasks,input]);
+setInput("");
+
+}
+
+function deleteTask(index){
+
+const newTasks = tasks.filter((task,i)=>i!==index);
+setTasks(newTasks);
+
+}
+
+return(
+
+<div className="container">
+
+<h2>Task List</h2>
+
+<input
+type="text"
+placeholder="Enter task"
+value={input}
+onChange={(e)=>setInput(e.target.value)}
+/>
+
+<button className="add-btn" onClick={addTask}>
+Add
+</button>
+
+<ul>
+
+{tasks.map((task,index)=>(
+
+<li key={index}>
+{task}
+
+<button
+className="delete-btn"
+onClick={()=>deleteTask(index)}
+>
+Delete
+</button>
+
+</li>
+
+))}
+
+</ul>
+
+</div>
+
+)
+
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<DynamicListApp/>);
+
+</script>
+
+</body>
+</html>

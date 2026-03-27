@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weather Dashboard</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#eef2f3;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:10px;
+width:350px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:70%;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+padding:10px 15px;
+border:none;
+background:#007BFF;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+.weather{
+margin-top:20px;
+}
+
+.loading{
+color:orange;
+}
+
+.error{
+color:red;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Weather Dashboard</h2>
+
+<input type="text" id="city" placeholder="Enter city name">
+<button onclick="getWeather()">Search</button>
+
+<div id="loading" class="loading"></div>
+<div id="error" class="error"></div>
+
+<div id="weather" class="weather"></div>
+
+</div>
+
+<script>
+
+const apiKey = "YOUR_API_KEY_HERE";
+
+async function getWeather(){
+
+const city=document.getElementById("city").value;
+
+const weatherDiv=document.getElementById("weather");
+const loading=document.getElementById("loading");
+const error=document.getElementById("error");
+
+weatherDiv.innerHTML="";
+error.innerHTML="";
+loading.innerHTML="Loading weather data...";
+
+try{
+
+const response = await fetch(
+`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`
+);
+
+if(!response.ok){
+throw new Error("City not found");
+}
+
+const data = await response.json();
+
+loading.innerHTML="";
+
+weatherDiv.innerHTML=`
+<h3>${data.name}</h3>
+<p>Temperature: ${data.main.temp} °C</p>
+<p>Weather: ${data.weather[0].description}</p>
+<p>Humidity: ${data.main.humidity}%</p>
+`;
+
+}
+catch(err){
+
+loading.innerHTML="";
+error.innerHTML="Error: Unable to fetch weather data";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
